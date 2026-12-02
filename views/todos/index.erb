@@ -3,45 +3,25 @@
 <ul class="items">
   <% @todos.each do |todo| %>
     <li class="item">
-      <a href="/todos/<%= todo['id'] %>">
-        <h2><%= todo['name'] %></h2>
-      </a>
-
-      <p><%= todo['description'] %></p>
-
-      <form action="/todos/<%= todo['id'] %>/delete", method="POST">
-        <input type="submit" value="Ta bort">
-      </form>
-      <form action="/todos/<%= todo['id'] %>/update" method="POST">
+      <form action="/todos/<%= todo['id'] %>/update" method="POST" class="done">
+        <input type="checkbox" name="status" value="1" <% if todo['status'] == 1 %>checked<% end %> onchange="this.form.submit()">
+        <input type="hidden" name="state" value="0">
         <input type="hidden" name="name" value="<%= todo['name'] %>">
-        <input type="hidden" name="desciprion" value="<%= todo['description'] %>">
-        <input type="hidden" name="status" value="1">
-        <input type="submit" value="Klar">
+        <input type="hidden" name="description" value="<%= todo['description'] %>">
       </form>
-    </li>
-  <% end %>
-</ul>
+    
+      <div class="todo_text">
+        <a href="/todos/<%= todo['id'] %>">
+          <h2><%= todo['name'] %></h2>
+        </a>
 
-<h1>Färdiga</h1>
-
-<ul class="items">
-  <% @done.each do |todo| %>
-    <li class="item">
-      <a href="/todos/<%= todo['id'] %>">
-        <h2><%= todo['name'] %></h2>
-      </a>
-
-      <p><%= todo['description'] %></p>
-
+        <p><%= todo['description'] %></p>
+      </div>
+      
       <form action="/todos/<%= todo['id'] %>/delete", method="POST">
-        <input type="submit" value="Ta bort">
+        <input type="submit" value="Ta bort" class="btn">
       </form>
-      <form action="/todos/<%= todo['id'] %>/update" method="POST">
-        <input type="hidden" name="name" value="<%= todo['name'] %>">
-        <input type="hidden" name="desciprion" value="<%= todo['description'] %>">
-        <input type="hidden" name="status" value="0">
-        <input type="submit" value="Inte Klar">
-      </form>
+      <a href="/todos/<%= todo['id'] %>/edit" class="btn">Ändra</a>
     </li>
   <% end %>
 </ul>

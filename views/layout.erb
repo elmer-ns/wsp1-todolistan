@@ -10,7 +10,11 @@
 
   <body>
     <nav>
-      <a href="/todos">Todos</a>
+      <ul class="nav">
+        <li><a href="/todos">Todos</a></li>
+        <li><a>Categories</a></li>
+        <li style="margin-left: auto;"><a href="/todos/new">New Todo</a></li>
+      </ul>
     </nav>
 
     <%= yield %>

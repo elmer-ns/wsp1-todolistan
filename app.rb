@@ -18,7 +18,6 @@ class App < Sinatra::Base
             SELECT
                 *
             FROM todos
-            WHERE todos.status=0
         ')
 
     @done = db.execute('
@@ -28,6 +27,10 @@ class App < Sinatra::Base
 
             WHERE todos.status=1
         ')
+
+    @all = db.execute('SELECT * FROM todos')
+
+    ap @todos
 
     erb(:'todos/index')
   end
@@ -62,6 +65,8 @@ class App < Sinatra::Base
   end
 
   post '/todos/:id/update' do |id|
+    ap params
+
     db.execute('UPDATE todos SET name=?, description=?, status=? WHERE id=?',
                [params[:name], params[:description], params[:status], id])
 

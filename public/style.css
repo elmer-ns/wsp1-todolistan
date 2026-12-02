@@ -6,16 +6,105 @@ body {
   margin: 1em;
 }
 
+.nav {
+  display: flex;
+  gap: 10px;
+
+  flex-direction: row;
+
+  list-style: none;
+
+  margin: 0;
+  padding: 0;
+}
+
 .items {
-  display: grid;
-  gap: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 
   list-style: none;
 
   grid-template-columns: repeat(2, 50%);
 }
 
+.todo_text {
+  padding: 0px;
+  margin: 0px;
+}
+
+.todo_text * {
+  padding: 0px;
+  margin: 0px;
+}
+
 .item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 15px;
   background-color: burlywood;
   padding: 15px;
+}
+
+.done {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.done input[type="checkbox"] {
+  appearance: none;
+  margin: 0;
+  width: 32px;
+  height: 32px;
+  border: 2px solid white;
+  border-radius: 16px;
+  display: grid;
+  place-content: center;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+
+.done input[type="checkbox"]:checked {
+  background-color: white;
+}
+
+.done input[type="checkbox"]:checked::before {
+  transform: scale(1);
+}
+
+form:has(> .btn) {
+  display: contents;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  vertical-align: middle;
+
+
+  align-self: center;
+  width: fit-content;
+  height: fit-content;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  text-align: center;
+
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+
+  background-color: whitesmoke;
+  color: black;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
 }
